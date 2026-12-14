@@ -2,7 +2,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <initializer_list>
 #include <iosfwd>
 #include <memory>
 #include <optional>
@@ -45,6 +44,15 @@ public:
 class type_error : public error {
 public:
   explicit type_error(const std::string &msg) : error(msg) {}
+};
+
+struct parse_options {
+  std::size_t max_depth = 128;
+};
+
+struct write_options {
+  bool pretty = false;
+  std::size_t indent_size = 2;
 };
 
 class node {
@@ -106,12 +114,10 @@ public:
 
   std::size_t size() const;
 
-  // Работа со списком
   void push_back(node item);
   const node &operator[](std::size_t idx) const;
   node &operator[](std::size_t idx);
 
-  // Работа с таблицей (порядок вставки + O(1) поиск по ключу)
   bool contains(const std::string &key) const;
   void set(std::string key, node val);
   bool insert_if_absent(std::string key, node val);
@@ -131,5 +137,11 @@ private:
 
   storage_t value_;
 };
+
+node parse(std::string_view input, parse_options opts = {});
+node parse(std::istream &in, parse_options opts = {});
+
+std::string to_string(const node &root, write_options opts = {});
+void write(std::ostream &out, const node &root, write_options opts = {});
 
 } // namespace jilog

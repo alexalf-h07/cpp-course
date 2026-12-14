@@ -9,6 +9,8 @@ option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 
 add_library(jilog
   src/node.cpp
+  src/reader.cpp
+  src/writer.cpp
 )
 target_include_directories(jilog PUBLIC include)
 
@@ -28,6 +30,7 @@ endif()
 enable_testing()
 add_executable(unit_tests
   tests/test_node.cpp
+  tests/test_codec.cpp
 )
 target_link_libraries(unit_tests PRIVATE jilog)
 target_include_directories(unit_tests PRIVATE third_party)
