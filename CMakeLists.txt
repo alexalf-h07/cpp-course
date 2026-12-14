@@ -9,6 +9,8 @@ option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 
 add_library(lablog
   src/checksum.cpp
+  src/io_util.cpp
+  src/logger.cpp
 )
 target_include_directories(lablog PUBLIC include)
 
@@ -28,6 +30,7 @@ endif()
 enable_testing()
 add_executable(unit_tests
   tests/test_checksum.cpp
+  tests/test_journal.cpp
 )
 target_link_libraries(unit_tests PRIVATE lablog)
 target_include_directories(unit_tests PRIVATE third_party)
