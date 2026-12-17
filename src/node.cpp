@@ -1,4 +1,5 @@
 ﻿#include "jilog/jilog.hpp"
+#include <cmath>
 
 #include <bit>
 
