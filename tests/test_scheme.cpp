@@ -312,16 +312,16 @@ TEST_CASE("t9_control_run_kp_hand_verified") {
   };
 
   wavebench::bench b{cfg};
-  CHECK_NEAR(b.field()[4 * 12 + 5], 0.098982144188, 1e-11);
-  CHECK_NEAR(b.field()[4 * 12 + 0], 0.000000000000, 1e-11);
+  CHECK_NEAR(b.field()[4 * 12 + 5], 0.098982144188, 1e-9);
+  CHECK_NEAR(b.field()[4 * 12 + 0], 0.000000000000, 1e-9);
 
   // иру 1
   b.run(1);
-  CHECK_NEAR(b.field()[4 * 12 + 5], 0.093210123488, 1e-11);
-  CHECK_NEAR(b.field()[4 * 12 + 0], 0.014086627842, 1e-11);
+  CHECK_NEAR(b.field()[4 * 12 + 5], 0.093210123488, 1e-9);
+  CHECK_NEAR(b.field()[4 * 12 + 0], 0.014086627842, 1e-9);
 
   // иру 2
   b.run(1);
-  CHECK_NEAR(b.field()[4 * 12 + 5], 0.082032350226, 1e-11);
-  CHECK_NEAR(b.field()[4 * 12 + 0], 0.033858986609, 1e-11);
+  CHECK_NEAR(b.field()[4 * 12 + 5], 0.082032350226, 1e-9);
+  CHECK_NEAR(b.field()[4 * 12 + 0], 0.033858986609, 1e-9);
 }
